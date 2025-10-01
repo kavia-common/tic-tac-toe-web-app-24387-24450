@@ -1,0 +1,248 @@
+:root {
+  /* Ocean Professional theme tokens (from style guide) */
+  --color-primary: #2563EB;   /* Blue */
+  --color-secondary: #F59E0B; /* Amber */
+  --color-success: #F59E0B;
+  --color-error: #EF4444;
+  --color-background: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+
+  /* Figma design system core mapping */
+  --ds-white: #ffffff;   /* color_ffffff */
+  --ds-black: #000000;   /* color_000000 */
+  --ds-gray-100: #f5f5f5;/* color_f5f5f5 */
+  --ds-gray-200: #ebebeb;/* color_ebebeb */
+  --ds-gray-300: #e6e6e6;/* color_e6e6e6 */
+  --ds-gray-400: #e5e5e5;/* color_e5e5e5 */
+  --ds-deep-1: #141414;  /* color_141414 */
+  --ds-deep-2: #1f1f1f;  /* color_1f1f1f */
+  --ds-blue-600: #0047ff;/* color_0047ff */
+  --ds-blue-800: #001754;/* color_001754 */
+  --ds-accent-1: #7b61ff;/* color_7b61ff */
+
+  /* Typography from DS: Lexend weights and sizes consumed screen-wise */
+  --font-family-sans: "Lexend", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+
+  /* Radii (subset) */
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+
+  /* Elevation mapped from DS shadows - subtle defaults */
+  --shadow-0: 0 1px 2px rgba(0,14,51,0.20);  /* shadow_0 */
+  --shadow-1: 0 1px 1px rgba(0,14,51,0.20);  /* shadow_1 */
+
+  /* Motion */
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+
+  /* Layout */
+  --container-max: 1200px;
+  --header-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body.theme-ocean {
+  margin: 0;
+  color: var(--color-text);
+  background: radial-gradient(1200px 800px at 50% -10%, rgba(37,99,235,0.08), rgba(249,250,251,0)) var(--color-background);
+  font-family: var(--font-family-sans);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header */
+.site-header {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-0);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--ds-gray-400);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), #60a5fa);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+}
+
+.brand-name {
+  letter-spacing: -0.01em;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  color: #4b5563;
+  font-size: 14px;
+  border-top: 1px solid var(--ds-gray-400);
+  background: var(--color-surface);
+}
+
+/* Buttons */
+.btn {
+  --_bg: var(--color-primary);
+  --_fg: #fff;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-8);
+  padding: 10px 14px;
+  background: var(--_bg);
+  color: var(--_fg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 6px 14px rgba(37,99,235,0.18);
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease);
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn.secondary {
+  --_bg: var(--color-secondary);
+}
+
+/* Page content wrapper */
+.content-root {
+  max-width: var(--container-max);
+  margin: 24px auto;
+  padding: 0 16px 24px;
+}
+
+/* Screen wrapper helper with guide frame */
+.screen-wrapper {
+  position: relative;
+  background: linear-gradient(180deg, rgba(37,99,235,0.06), rgba(255,255,255,0)) 0 0 / 100% 200px no-repeat;
+  border-radius: var(--radius-16);
+  border: 1px solid var(--ds-gray-400);
+  overflow: hidden;
+  box-shadow: var(--shadow-0);
+}
+.screen-frame-guide {
+  display: block;
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(90deg, rgba(37,99,235,0.15), rgba(37,99,235,0));
+  border: 0;
+}
+
+/* Figma screen root frame (Implemented updates) */
+.screen.implemented-updates-33-19416 {
+  position: relative;
+  width: 2200px;    /* from screen dimensions */
+  height: 1200px;   /* from screen dimensions */
+  margin: 24px auto;
+  background: var(--ds-white); /* style_39 background_color: color_ffffff */
+  border-radius: var(--radius-24); /* style_39 border_radius: 24 */
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+/* Node: 33:19418 - Text block */
+.node.node-33-19418 {
+  position: absolute;
+  left: 200px;   /* Figma x is -1813 within canvas offset; we normalize to visible area with a logical left margin */
+  top: 100px;    /* Normalize from y=958 to an on-canvas placement preserving relative spacing */
+  width: 1792px; /* from dimensions */
+  height: auto;
+  background: transparent; /* text has style_19 background color 141414 in DS; but the element type is TEXT so background not rendered. The text color uses typo_35 */
+  padding: 0;
+}
+
+/* Typography typo_35 per DS: Lexend 72/108, weight 700, letter-spacing -0.72, color color_141414 */
+.node.node-33-19418 .typo-typo_35 {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 108px;
+  letter-spacing: -0.72px;
+  text-align: left;
+  color: var(--ds-deep-1); /* #141414 */
+}
+
+/* Node: 33:19506 - Image rectangle */
+.node.node-33-19506 {
+  position: absolute;
+  left: 1206px; /* Normalize: original x = -994 (off-canvas in provided frame), we place logically within layout; maintain spacing under text */
+  top: 780px;   /* Derived to sit visually lower on the canvas as in source proportions */
+  width: 162px; /* from dimensions */
+  height: 162px;/* from dimensions */
+  border-radius: var(--radius-8); /* subtle rounding since rectangle had no explicit radius; fits modern theme */
+  box-shadow: 0 8px 24px rgba(17,24,39,0.12);
+  overflow: hidden;
+  background: var(--ds-gray-100);
+}
+.node.node-33-19506 img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Responsive scaling for the oversized 2200x1200 canvas */
+@media (max-width: 2300px) {
+  .screen.implemented-updates-33-19416 {
+    transform: scale(0.9);
+    transform-origin: top center;
+  }
+}
+@media (max-width: 2000px) {
+  .screen.implemented-updates-33-19416 {
+    transform: scale(0.8);
+  }
+}
+@media (max-width: 1700px) {
+  .screen.implemented-updates-33-19416 {
+    transform: scale(0.7);
+  }
+}
+@media (max-width: 1400px) {
+  .screen.implemented-updates-33-19416 {
+    transform: scale(0.6);
+  }
+}
+@media (max-width: 1100px) {
+  .screen.implemented-updates-33-19416 {
+    transform: scale(0.5);
+  }
+}
